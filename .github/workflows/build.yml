@@ -36,7 +36,7 @@ jobs:
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           yes | buildozer android debug > registro.txt 2>&1
           codigo=${PIPESTATUS[1]}
-          tail -n 120 registro.txt
+          grep -v "^# " registro.txt | tail -n 150
           exit $codigo
       - uses: actions/upload-artifact@v4
         with:
