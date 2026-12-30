@@ -1,4 +1,4 @@
-name: Build APK
+name: Crear APK
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -19,8 +19,14 @@ jobs:
           pip install --upgrade pip
           pip install "cython<3.1" buildozer
       - name: Fabricar APK
-        run: yes | buildozer -v android debug
+        env:
+          APP_ANDROID_SKIP_UPDATE: "True"
+        run: |
+          mkdir -p ~/.buildozer/android/platform
+          ln -sfn "$ANDROID_HOME" ~/.buildozer/android/platform/android-sdk
+          ls "$ANDROID_HOME/build-tools"
+          yes | buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
-          name: package
+          name: paquete
           path: bin/*.apk
