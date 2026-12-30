@@ -21,8 +21,8 @@ jobs:
       - name: Fabricar APK
         run: |
           set +e
-          sed -i 's/^#*android.archs.*/android.archs = arm64-v8a/' buildozer.spec
-          grep -q '^android.archs' buildozer.spec || echo 'android.archs = arm64-v8a' >> buildozer.spec
+          sed -i '/^#*android.archs/d' buildozer.spec
+          sed -i '/^\[app\]/a android.archs = arm64-v8a' buildozer.spec
           sed -i 's/^log_level.*/log_level = 1/' buildozer.spec
           grep -E "archs|log_level" buildozer.spec
           mkdir -p ~/.buildozer/android/platform
@@ -36,7 +36,8 @@ jobs:
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           yes | buildozer android debug > registro.txt 2>&1
           codigo=${PIPESTATUS[1]}
-          grep -v "^# " registro.txt | tail -n 150
+          sed -r 's/\x1B\[[0-9;]*[mK]//g' registro.txt > limpio.txt
+          grep -v "^# " limpio.txt | tail -n 150
           exit $codigo
       - uses: actions/upload-artifact@v4
         with:
