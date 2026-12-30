@@ -20,7 +20,9 @@ jobs:
           pip install "cython<3.1" buildozer
       - name: Fabricar APK
         run: |
-          sed -i 's/^android.archs.*/android.archs = arm64-v8a/' buildozer.spec
+          set +e
+          sed -i 's/^#*android.archs.*/android.archs = arm64-v8a/' buildozer.spec
+          grep -q '^android.archs' buildozer.spec || echo 'android.archs = arm64-v8a' >> buildozer.spec
           sed -i 's/^log_level.*/log_level = 1/' buildozer.spec
           grep -E "archs|log_level" buildozer.spec
           mkdir -p ~/.buildozer/android/platform
@@ -33,7 +35,7 @@ jobs:
           EOF
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           yes | buildozer android debug > registro.txt 2>&1
-          codigo=$?
+          codigo=${PIPESTATUS[1]}
           tail -n 120 registro.txt
           exit $codigo
       - uses: actions/upload-artifact@v4
