@@ -19,6 +19,8 @@ jobs:
           pip install --upgrade pip
           pip install "cython<3.1" buildozer
       - name: Fabricar APK
+        env:
+          APP_ANDROID_ARCHS: arm64-v8a
         run: |
           mkdir -p ~/.buildozer/android/platform
           ln -sfn "$ANDROID_HOME" ~/.buildozer/android/platform/android-sdk
@@ -29,8 +31,7 @@ jobs:
           exec "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$@"
           EOF
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
-          ls "$ANDROID_HOME/build-tools"
-          yes | buildozer -v android debug
+          yes | buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: paquete
