@@ -19,13 +19,16 @@ jobs:
           pip install --upgrade pip
           pip install "cython<3.1" buildozer
       - name: Fabricar APK
-        env:
-          APP_ANDROID_SKIP_UPDATE: "True"
         run: |
           mkdir -p ~/.buildozer/android/platform
           ln -sfn "$ANDROID_HOME" ~/.buildozer/android/platform/android-sdk
           mkdir -p "$ANDROID_HOME/tools/bin"
-          ln -sfn "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_HOME/tools/bin/sdkmanager"
+          cat > "$ANDROID_HOME/tools/bin/sdkmanager" <<'EOF'
+          #!/bin/bash
+          for a in "$@"; do case "$a" in *rc*) echo "Salteando $a"; exit 0;; esac; done
+          exec "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$@"
+          EOF
+          chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           ls "$ANDROID_HOME/build-tools"
           yes | buildozer -v android debug
       - uses: actions/upload-artifact@v4
