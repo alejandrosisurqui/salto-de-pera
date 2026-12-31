@@ -8,9 +8,8 @@ version = 0.1
 requirements = python3==3.10.11,pygame
 p4a.branch = v2024.01.21
 android.archs = armeabi-v7a
-android.arch = armeabi-v7a
-orientation = portrait
-fullscreen = 0
+orientation = landscape
+fullscreen = 1
 android.api = 35
 android.minapi = 21
 android.ndk = 25b
