@@ -1,9 +1,18 @@
 import pygame, random, math, array
-pygame.mixer.pre_init(22050, -16, 1)
 pygame.init()
+class SinSonido:
+    def play(self): pass
+    def set_volume(self, v): pass
 def tono(f):
-    d = array.array('h', [int(9000*math.sin(i*f/3500)) for i in range(3000)])
-    return pygame.mixer.Sound(buffer=d)
+    try:
+        d = array.array('h', [int(9000*math.sin(i*f/3500)) for i in range(3000)])
+        return pygame.mixer.Sound(buffer=d)
+    except Exception:
+        return SinSonido()
+try:
+    pygame.mixer.init(22050, -16, 1)
+except Exception:
+    pass
 sonido_moneda = tono(1200)
 sonido_salto = tono(500)
 sonido_golpe = tono(150)
@@ -13,7 +22,7 @@ musica = [tono(f) for f in [523, 659, 784, 659, 587, 659, 523, 440]]
 nota = 0
 ultima_nota = 0
 pantalla = pygame.display.set_mode((800, 400))
-fuente = pygame.font.SysFont(None, 48)
+fuente = pygame.font.Font(None, 48)
 reloj = pygame.time.Clock()
 pera_y = 270
 velocidad_y = 0
@@ -104,9 +113,9 @@ while jugando:
     pygame.draw.circle(pantalla, (0, 0, 0), (gorrion_x + 5, gorrion_y + 5), 3)
     for i in range(vidas):
         pygame.draw.circle(pantalla, (255, 0, 80), (30 + i * 38, 30), 13)
-        pygame.display.flip()
+    pygame.display.flip()
     reloj.tick(60)
-    pantalla.fill((50, 50, 80))
+pantalla.fill((50, 50, 80))
 texto = fuente.render("Perdiste! Puntos: " + str(puntos), True, (255, 255, 255))
 pantalla.blit(texto, (250, 180))
 sello = fuente.render("A.A.M.S creador", True, (255, 220, 0))
