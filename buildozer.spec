@@ -7,7 +7,8 @@ source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
 requirements = python3==3.10.11,pygame
 p4a.branch = v2024.01.21
-android.archs = arm64-v8a, armeabi-v7a
+android.archs = armeabi-v7a
+android.arch = armeabi-v7a
 orientation = portrait
 fullscreen = 0
 android.api = 35
