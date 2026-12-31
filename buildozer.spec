@@ -5,7 +5,7 @@ package.domain = org.alejandro
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
-requirements = python3,pygame
+requirements = python3==3.10.11,pygame
 p4a.branch = v2024.01.21
 orientation = portrait
 fullscreen = 0
