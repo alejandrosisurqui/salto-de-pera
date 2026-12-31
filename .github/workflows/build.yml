@@ -22,7 +22,7 @@ jobs:
         run: |
           set +e
           sed -i '/^#*android.archs/d' buildozer.spec
-          sed -i '/^\[app\]/a android.archs = arm64-v8a' buildozer.spec
+          sed -i '/^\[app\]/a android.archs = armeabi-v7a' buildozer.spec
           sed -i 's/^log_level.*/log_level = 2/' buildozer.spec
           grep -E "archs|log_level" buildozer.spec
           mkdir -p ~/.buildozer/android/platform
